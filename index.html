@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POE2 1.0 Shadow — Sung Jin-Woo (Shadow Monarch) Build Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #05060b;
+      --bg-panel: rgba(11, 14, 28, 0.88);
+      --bg-card: rgba(16, 21, 42, 0.92);
+      --border-sys: rgba(74, 168, 255, 0.35);
+      --border-purple: rgba(168, 85, 247, 0.45);
+      --neon-blue: #38bdf8;
+      --neon-cyan: #22d3ee;
+      --neon-purple: #a855f7;
+      --neon-violet: #7c3aed;
+      --gold: #f59e0b;
+      --danger: #f43f5e;
+      --success: #10b981;
+      --text-main: #e2e8f0;
+      --text-dim: #94a3b8;
+      --glow-blue: 0 0 18px rgba(56, 189, 248, 0.35);
+      --glow-purple: 0 0 22px rgba(168, 85, 247, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(88, 28, 135, 0.18), transparent 50%),
+        linear-gradient(180deg, #05060b 0%, #090b16 50%, #05060b 100%);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 6, 11, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-sys);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 1.5px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--neon-violet), var(--neon-blue));
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      box-shadow: var(--glow-purple);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      background: rgba(56, 189, 248, 0.12);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.3);
+    }
+
+    /* Hero */
+    .hero { padding: 52px 0 36px; text-align: center; }
+
+    .system-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      color: var(--neon-cyan);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      box-shadow: var(--glow-blue);
+    }
+
+    .system-tag .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 10px var(--neon-cyan);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', 'Noto Sans Thai', serif;
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #ffffff 10%, #a5f3fc 50%, #c084fc 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      max-width: 780px;
+      margin: 0 auto 26px;
+      color: var(--text-dim);
+      font-size: 1.03rem;
+    }
+
+    .asc-switcher {
+      display: inline-flex;
+      background: rgba(11, 14, 28, 0.9);
+      border: 1px solid var(--border-purple);
+      border-radius: 12px;
+      padding: 6px;
+      gap: 6px;
+      margin-bottom: 24px;
+      box-shadow: var(--glow-purple);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .asc-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-dim);
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.25s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .asc-btn.active {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.45), rgba(56, 189, 248, 0.25));
+      border-color: var(--neon-purple);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.35);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .stat-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-sys);
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: left;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .stat-val { color: var(--neon-cyan); font-family: 'Orbitron', sans-serif; font-weight: 700; }
+    .bar-bg { height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--neon-violet), var(--neon-cyan)); transition: width 0.5s ease; }
+
+    /* Sections */
+    section { padding: 44px 0; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      padding-bottom: 12px;
+    }
+
+    .section-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      color: var(--neon-cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .section-header h2 {
+      font-family: 'Cinzel', 'Noto Sans Thai', serif;
+      font-size: 1.65rem;
+      color: #fff;
+    }
+
+    .sys-card {
+      background: linear-gradient(160deg, rgba(16, 22, 44, 0.92), rgba(8, 11, 24, 0.96));
+      border: 1px solid var(--border-sys);
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .sys-card::before,
+    .sys-card::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+    }
+
+    .sys-card::before {
+      top: -1px; left: -1px;
+      border-top: 2px solid var(--neon-cyan);
+      border-left: 2px solid var(--neon-cyan);
+      border-top-left-radius: 14px;
+    }
+
+    .sys-card::after {
+      bottom: -1px; right: -1px;
+      border-bottom: 2px solid var(--neon-purple);
+      border-right: 2px solid var(--neon-purple);
+      border-bottom-right-radius: 14px;
+    }
+
+    .sys-card.purple {
+      border-color: var(--border-purple);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(124, 58, 237, 0.12), inset 0 1px 0 rgba(192, 132, 252, 0.12);
+    }
+
+    /* Hero Arise Watermark & Ambient Glow */
+    .hero {
+      padding: 64px 0 42px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-arise-bg {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Cinzel', serif;
+      font-size: clamp(4.5rem, 14vw, 9.5rem);
+      font-weight: 900;
+      letter-spacing: 18px;
+      color: rgba(168, 85, 247, 0.06);
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+      z-index: 0;
+    }
+
+    .hero > * { position: relative; z-index: 1; }
+
+    /* Skill Gems Polish */
+    .skill-item {
+      background: linear-gradient(135deg, rgba(11, 16, 32, 0.92), rgba(7, 10, 22, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-left: 3px solid var(--neon-cyan);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .skill-item:hover {
+      transform: translateX(4px);
+      border-color: rgba(168, 85, 247, 0.55);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 15px rgba(168, 85, 247, 0.15);
+    }
+
+    /* Gear Cards: PoE 2 Rare/Unique Item Frame Polish */
+    .gear-card {
+      background: linear-gradient(180deg, rgba(20, 18, 28, 0.96), rgba(9, 11, 20, 0.98));
+      border: 1px solid rgba(180, 147, 84, 0.38);
+      border-radius: 12px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+    }
+
+    .gear-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #b49354, #f5d38c, #a855f7);
+    }
+
+    .gear-card:hover {
+      transform: translateY(-4px);
+      border-color: #f5d38c;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(245, 158, 11, 0.16);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+
+    .tab-btn {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--text-dim);
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover { border-color: var(--neon-blue); color: #fff; }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--neon-cyan);
+      color: #fff;
+      box-shadow: var(--glow-blue);
+    }
+
+    /* Skill Gems */
+    .skill-item {
+      background: rgba(9, 13, 26, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .skill-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #fff;
+    }
+
+    .skill-en {
+      font-size: 0.82rem;
+      color: var(--neon-cyan);
+      font-weight: 500;
+      margin-left: 6px;
+    }
+
+    .gem-tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .gem-dex { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .gem-int { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .gem-spirit { background: rgba(168, 85, 247, 0.22); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.45); }
+
+    .support-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .support-pill {
+      font-size: 0.78rem;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Combo Flow */
+    .combo-flow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .combo-step {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(15, 23, 42, 0.9));
+      border: 1px solid var(--border-purple);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+    .combo-step strong { display: block; color: var(--neon-cyan); font-size: 0.92rem; }
+    .combo-arrow { color: var(--neon-purple); font-weight: 900; font-size: 1.2rem; }
+
+    /* Realistic PoE 2 Passive Tree Container */
+    .poe-tree-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .poe-tree-layout { grid-template-columns: 1fr; }
+    }
+
+    .poe-tree-viewport {
+      background: radial-gradient(circle at 50% 50%, #121626 0%, #070910 75%, #030408 100%);
+      border: 2px solid #3f3626;
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9), 0 0 25px rgba(168, 85, 247, 0.2);
+      border-radius: 12px;
+      position: relative;
+      height: 560px;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    #poeTreeCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    #poeTreeCanvas:active { cursor: grabbing; }
+
+    .tree-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tree-points-badge {
+      background: rgba(8, 10, 18, 0.9);
+      border: 1px solid #b49354;
+      color: #f5d38c;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-family: 'Cinzel', 'Noto Sans Thai', serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      pointer-events: auto;
+    }
+
+    .tree-controls {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .tree-ctrl-btn {
+      background: rgba(12, 16, 28, 0.92);
+      border: 1px solid rgba(180, 147, 84, 0.55);
+      color: #e2e8f0;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .tree-ctrl-btn:hover {
+      background: rgba(180, 147, 84, 0.25);
+      color: #fff;
+    }
+
+    .tree-legend {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      background: rgba(8, 10, 18, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* PoE Style Tooltip Box */
+    .poe-tooltip-card {
+      background: linear-gradient(180deg, rgba(18, 16, 24, 0.96), rgba(9, 10, 16, 0.98));
+      border: 1px solid #8c7244;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .poe-tooltip-header {
+      background: linear-gradient(90deg, rgba(140, 114, 68, 0.35), rgba(88, 28, 135, 0.35));
+      border-bottom: 1px solid rgba(180, 147, 84, 0.45);
+      padding: 12px 16px;
+    }
+
+    .poe-tooltip-type {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #f5d38c;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .poe-tooltip-title {
+      font-family: 'Cinzel', 'Noto Sans Thai', serif;
+      font-size: 1.15rem;
+      color: #fff;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .poe-tooltip-body {
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: #93c5fd;
+    }
+
+    .poe-tooltip-body p { margin-bottom: 6px; }
+    .poe-tooltip-flavor {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      font-style: italic;
+      color: #94a3b8;
+      font-size: 0.84rem;
+    }
+
+    .tree-info-box {
+      background: rgba(9, 13, 26, 0.9);
+      border: 1px solid var(--border-sys);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .node-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      margin-bottom: 8px;
+    }
+
+    /* Checklist */
+    .checklist { list-style: none; margin-top: 12px; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      background: rgba(15, 23, 42, 0.55);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .checklist li:hover { background: rgba(56, 189, 248, 0.1); }
+    .checklist input[type="checkbox"] { margin-top: 4px; accent-color: var(--neon-purple); width: 16px; height: 16px; cursor: pointer; }
+    .checklist li.checked span { text-decoration: line-through; color: var(--text-dim); }
+
+    /* Gear Cards */
+    .gear-card {
+      background: rgba(9, 13, 26, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 16px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .gear-card:hover { transform: translateY(-2px); border-color: var(--neon-blue); }
+    .gear-slot { font-family: 'Orbitron', sans-serif; font-size: 0.72rem; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; }
+    .gear-base { font-size: 1.05rem; font-weight: 700; color: #fff; margin: 4px 0 8px; }
+    .gear-mods { list-style: none; font-size: 0.88rem; color: #cbd5e1; }
+    .gear-mods li { padding-left: 14px; position: relative; margin-bottom: 4px; }
+    .gear-mods li::before { content: "◆"; position: absolute; left: 0; color: var(--neon-cyan); font-size: 0.65rem; top: 4px; }
+    .rune-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .alert-box {
+      border-left: 4px solid var(--danger);
+      background: rgba(244, 63, 94, 0.08);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      margin-top: 14px;
+    }
+    .alert-box.tip { border-left-color: var(--success); background: rgba(16, 185, 129, 0.08); }
+
+    footer {
+      text-align: center;
+      padding: 36px 20px;
+      border-top: 1px solid rgba(56, 189, 248, 0.15);
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      margin-top: 30px;
+    }
+
+    .highlight { color: var(--neon-cyan); font-weight: 600; }
+    .highlight-p { color: #d8b4fe; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">POE2 1.0</span>
+        SHADOW MONARCH
+      </a>
+      <div class="nav-links">
+        <a href="#overview">ภาพรวมบิลด์</a>
+        <a href="#skills">สกิลชื่อไทย & คอมโบ</a>
+        <a href="#tree">Passive Tree เหมือนจริง</a>
+        <a href="#gear">ของที่ใช้</a>
+        <a href="#endgame">Endgame</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero container" id="overview">
+    <div class="hero-arise-bg">ARISE</div>
+    <div class="system-tag">
+      <span class="dot"></span>
+      SYSTEM NOTIFICATION • PATH OF EXILE 2 (v1.0)
+    </div>
+    <h1>SUNG JIN-WOO<br />SHADOW MONARCH BUILD</h1>
+    <p class="hero-sub">
+      ไกด์สาย <span class="highlight">Shadow (มีดคู่ + ล่องหน + กองทัพเงา)</span> สไตล์ <strong>ซงจินอู (Solo Leveling)</strong> สำหรับ PoE 2 เวอร์ชัน 1.0 — ล่องหน (<span class="highlight-p">ม่านเงาล่องหน / Shroud</span>), ฟันมีดคู่ (<span class="highlight">คมมีดรัตติกาล / Blade of Night</span>), เรียกร่างเงาช่วยรุม (<span class="highlight-p">กองทัพร่างเงา / Shades</span>) และเกราะความมืด (<span class="highlight">เกราะรัตติกาล / Nightguard</span>)
+    </p>
+
+    <div class="asc-switcher" role="tablist">
+      <button class="asc-btn active" onclick="setAscendancy('infiltrator', this)">
+        <span>🌑</span> สาย 1: จอมแทรกซึม (The Infiltrator — กองทัพร่างเงา)
+      </button>
+      <button class="asc-btn" onclick="setAscendancy('assassin', this)">
+        <span>🗡️</span> สาย 2: มือสังหาร (The Assassin — มีดคู่คริ/พิษ)
+      </button>
+    </div>
+
+    <div class="sys-card purple" style="text-align: left; margin-bottom: 22px;">
+      <div id="asc-summary"></div>
+    </div>
+
+    <div class="stats-grid" id="stats-grid"></div>
+  </header>
+
+  <main class="container">
+
+    <!-- Section 1: Skills (Thai + English) -->
+    <section id="skills">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>สกิลหลัก (ชื่อไทย + อังกฤษ), หินเสริม & คอมโบการเล่น</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="sys-card">
+          <h3 style="margin-bottom: 14px; color: var(--neon-cyan);">🗡️ ชุดอาวุธ 1: มีดคู่ (เคลียร์แมพ & ลอบสังหาร)</h3>
+          <div id="skills-set1"></div>
+        </div>
+
+        <div class="sys-card purple">
+          <h3 style="margin-bottom: 14px; color: #d8b4fe;">💀 ชุดอาวุธ 2 & สกิลสปิริต (ปิดบอส & ป้องกัน)</h3>
+          <div id="skills-set2"></div>
+        </div>
+      </div>
+
+      <div class="sys-card" style="margin-top: 20px;">
+        <h3 style="margin-bottom: 6px; color: #fff;">⚡ ลูปคอมโบสไตล์ซงจินอู (Combat Rotation)</h3>
+        <p style="color: var(--text-dim); font-size: 0.9rem;">
+          หัวใจของ Shadow 1.0 คือการเข้า-ออกสถานะ <strong>ล่องหน (Stealth)</strong> เพื่อเอาตัวคูณ <strong>ลอบสังหาร (Ambush)</strong> และให้ร่างเงา (Shades) ก๊อปปี้ท่าฟันของเรา
+        </p>
+        <div class="combo-flow">
+          <div class="combo-step">
+            <strong>1. ม่านเงาล่องหน (Shroud)</strong>
+            เข้าสู่ความมืด + เสกร่างเงา (Shade)
+          </div>
+          <span class="combo-arrow">➜</span>
+          <div class="combo-step">
+            <strong>2. เงาจู่โจม / ระบำมีดหมุน</strong>
+            พุ่งอ้อมหลังมอนสเตอร์ด้วยความเร็วสูง
+          </div>
+          <span class="combo-arrow">➜</span>
+          <div class="combo-step">
+            <strong>3. คมมีดรัตติกาล (Blade of Night)</strong>
+            ฟันระเบิด Ambush + ร่างเงาฟันซ้ำพร้อมกัน
+          </div>
+          <span class="combo-arrow">➜</span>
+          <div class="combo-step">
+            <strong>4. สกัดเงา (Shadow Extraction)</strong>
+            กดระเบิด Impale / พิษ ปิดฉากบอส ("จงตื่น!")
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Realistic PoE 2 Passive Tree -->
+    <section id="tree">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>สาย Passive Tree & ลิงก์เปิด Tree จริงในเกม (PoE 2 v1.0)</h2>
+      </div>
+
+      <div class="sys-card purple" style="margin-bottom: 18px; padding: 16px 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div>
+            <strong style="color:#f5d38c;">🗺️ เปิดดู Passive Tree จริง 100% (1,500+ โหนดตรงตามไฟล์เกม):</strong>
+            <p style="font-size:0.86rem; color:var(--text-dim); margin-top:2px;">
+              ผังด้านล่างเป็นแผนภาพสรุปแนวทางการอัพ หากต้องการดูพิกัดโหนดจริงเป๊ะๆ แนะนำเปิดคู่กับเว็บ Planner จริงด้านขวาครับ
+            </p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="https://mobalytics.gg/poe-2/builds" target="_blank" rel="noopener" class="tab-btn active" style="text-decoration:none;">🔥 Mobalytics (M1PY / Shade Assassin 1.0)</a>
+            <a href="https://poe2db.tw/th/passive-skill-tree" target="_blank" rel="noopener" class="tab-btn" style="text-decoration:none;">🇹🇭 PoE2DB Tree (ภาษาไทย)</a>
+            <a href="https://maxroll.gg/poe2/passive-tree" target="_blank" rel="noopener" class="tab-btn" style="text-decoration:none;">📐 Maxroll Planner</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs" id="level-tabs">
+        <button class="tab-btn active" onclick="setLevelPhase('act1', this)">Act 1–2 (Lv 1–25 • 24 แต้ม)</button>
+        <button class="tab-btn" onclick="setLevelPhase('act3', this)">Act 3–4 (Lv 25–45 • 48 แต้ม)</button>
+        <button class="tab-btn" onclick="setLevelPhase('act5', this)">Act 5–6 (Lv 45–65 • 74 แต้ม)</button>
+        <button class="tab-btn" onclick="setLevelPhase('maps', this)">Endgame (Lv 65–100 • 110 แต้ม)</button>
+      </div>
+
+      <!-- REAL 4,916-Node Official GGG PoE 2 v1.0 Passive Skill Tree Planner -->
+      <div class="sys-card purple" style="margin-bottom: 20px; padding: 14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="tree-points-badge" id="real-tree-pts">Shadow (DEX/INT) • 21 แต้ม (Official GGG 1.0 Data)</span>
+            <span class="tree-points-badge" id="real-tree-attr-summary" style="border-color:rgba(16,185,129,0.55); color:#6ee7b7; font-family:'Noto Sans Thai',sans-serif;">
+              โหนด Stat: <strong style="color:#34d399;">DEX</strong> ~65% • <strong style="color:#38bdf8;">INT</strong> ~35%
+            </span>
+            <input type="text" id="treeSearchInput" placeholder="🔍 ค้นหาโหนดจริง (เช่น Embrace, Darkness, Poison, Crit)..."
+              style="background:#090d1a; border:1px solid rgba(56,189,248,0.45); color:#fff; padding:7px 12px; border-radius:6px; width:310px; font-family:inherit; font-size:0.86rem;"
+              oninput="onTreeSearch(this.value)" />
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="tree-ctrl-btn" onclick="zoomRealTree(1.3)">＋ ซูมเข้า</button>
+            <button class="tree-ctrl-btn" onclick="zoomRealTree(0.75)">－ ซูมออก</button>
+            <button class="tree-ctrl-btn" onclick="focusShadowBuild()">🎯 โฟกัสบิลด์ Shadow</button>
+            <button class="tree-ctrl-btn" onclick="fitFullTree()">🌐 ดูทั้ง Tree (4,916 โหนด)</button>
+          </div>
+        </div>
+
+        <div class="poe-tree-viewport" style="height: 600px;">
+          <canvas id="realPoeCanvas" style="width:100%; height:100%; display:block; cursor:grab;"></canvas>
+          <div id="realTreeTooltip" style="display:none; position:absolute; pointer-events:none; z-index:20; max-width:320px; background:rgba(10,12,20,0.96); border:1px solid #b49354; border-radius:8px; padding:10px 14px; box-shadow:0 10px 30px rgba(0,0,0,0.85);"></div>
+          <div class="tree-legend">
+            <span><i class="legend-dot" style="background:#f5d38c; box-shadow:0 0 6px #f59e0b;"></i>สายบิลด์ซงจินอูที่อัพ</span>
+            <span><i class="legend-dot" style="background:#c084fc; box-shadow:0 0 6px #a855f7;"></i>Keystone</span>
+            <span><i class="legend-dot" style="background:#38bdf8;"></i>จุดเกิด Shadow (44683)</span>
+            <span><i class="legend-dot" style="background:#f43f5e;"></i>ผลการค้นหา (Search)</span>
+            <span style="color:#94a3b8;">(ลากเพื่อเลื่อน • สกอล์เพื่อซูม • ชี้โหนดดูค่าพลังจริง)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="poe-tree-layout">
+        <!-- Clean Searchable In-Game Node Route List (Zero Confusion) -->
+        <div class="sys-card" style="padding: 20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+            <div>
+              <h3 style="color:#f5d38c; font-size:1.1rem;" id="tree-points-label">Shadow (DEX/INT) • Act 1–2</h3>
+              <p style="font-size:0.84rem; color:var(--text-dim);">กดปุ่ม <strong>"คัดลอก"</strong> แล้วเอาไปวางในช่อง <strong>Search (มุมขวาบนของ Passive Tree ในเกม)</strong> เพื่อเดินเส้นไปอัพตามลำดับได้เลยครับ</p>
+            </div>
+          </div>
+
+          <div id="node-route-list"></div>
+        </div>
+
+        <!-- Leveling Guide & Tips -->
+        <div>
+          <div class="tree-info-box" id="level-detail" style="margin-bottom: 16px;"></div>
+          <div class="tree-info-box">
+            <span class="node-badge" style="background:rgba(168,85,247,0.2); color:#d8b4fe; border-color:rgba(168,85,247,0.45);">วิธีอัพในเกมให้ไม่งง</span>
+            <h3 style="color:#fff; margin-bottom:8px; font-size:1.05rem;">🧭 ทิศทางการเดินเส้นของ Shadow</h3>
+            <ul class="gear-mods" style="font-size:0.88rem;">
+              <li>จุดเกิดของ <strong>Shadow</strong> อยู่โซน <strong>บน-ขวา (DEX/INT)</strong></li>
+              <li>เวลาจะหาโหนดไหน ให้กด <strong>P</strong> เปิด Tree ในเกม → คลิกช่อง Search มุมขวาบน → วางชื่อโหนดที่คัดลอกไป โหนดจะเรืองแสงขึ้นมาทันที</li>
+              <li>โหนดทางผ่าน (Small Nodes) ให้เลือกอัพ <strong>Dexterity / Intelligence</strong> ให้พอใส่เจมและมีดก่อน</li>
+              <li>ถ้าอัพพลาด สามารถรีแต้มด้วย <strong>Gold</strong> ที่ NPC <em>The Hooded One</em> ในเมืองได้ตลอดครับ</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ascendancy Order Checklist + Separate Official Ascendancy Tree Viewer -->
+      <div class="sys-card purple" style="margin-top: 20px;">
+        <h3 style="margin-bottom: 6px; color: #d8b4fe;">👑 แผนผัง Ascendancy แยกส่วน (Official GGG Data) & ลำดับการอัพ</h3>
+        <p style="font-size: 0.88rem; color: var(--text-dim); margin-bottom: 14px;">เปลี่ยนอัตโนมัติตามสายที่คุณเลือกไว้ด้านบน (จอมแทรกซึม / มือสังหาร) — เอาเมาส์ชี้ดูค่าพลังจริงของแต่ละโหนดได้เลยครับ</p>
+        <div class="grid-2" style="align-items: start;">
+          <div class="poe-tree-viewport" style="height: 360px;">
+            <canvas id="ascTreeCanvas" style="width:100%; height:100%; display:block;"></canvas>
+            <div id="ascTreeTooltip" style="display:none; position:absolute; pointer-events:none; z-index:20; max-width:290px; background:rgba(10,12,20,0.96); border:1px solid #a855f7; border-radius:8px; padding:10px 14px; box-shadow:0 10px 30px rgba(0,0,0,0.85);"></div>
+          </div>
+          <div>
+            <ul class="checklist" id="asc-checklist" style="margin-top: 0;"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Gear & Items -->
+    <section id="gear">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>ของที่ใช้ & การไล่ระดับไอเทม (Gear Progression)</h2>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="setGearTier('starter', this)">🟢 League Start / ช่วงเก็บเวล</button>
+        <button class="tab-btn" onclick="setGearTier('mid', this)">🔵 Mid-Game (Yellow / Early Red Maps)</button>
+        <button class="tab-btn" onclick="setGearTier('endgame', this)">🟣 Endgame BiS (T16+ & Pinnacle Boss)</button>
+      </div>
+
+      <div class="grid-3" id="gear-grid"></div>
+    </section>
+
+    <!-- Section 4: Endgame -->
+    <section id="endgame">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>Endgame Atlas, การเอาตัวรอด & Pinnacle Bossing</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="sys-card">
+          <h3 style="color: var(--neon-cyan); margin-bottom: 12px;">🗺️ คอนเทนต์ Endgame ที่บิลด์นี้ฟาร์มโหดที่สุด</h3>
+          <ul class="gear-mods" style="font-size: 0.94rem;">
+            <li><strong>Breach & Ritual:</strong> ความเร็วของ <em>ม่านเงาล่องหน (Shroud)</em> (รีเซ็ตคูลดาวน์เมื่อฆ่ามอน) + <em>คมมีดรัตติกาล (Blade of Night)</em> + ร่างเงา กวาดมอนเป็นฝูงได้เร็วมาก</li>
+            <li><strong>Delirium:</strong> พุ่งไวด้วย <em>ระบำมีดหมุน (Whirling Blades)</em> / <em>เงาจู่โจม (Shadow Assault)</em> เก็บสแต็กต่อเนื่องไม่หลุดหมอก</li>
+            <li><strong>Pinnacle Bosses:</strong> สลับชุดอาวุธ 2 แปะ Impale/พิษ ให้เต็ม แล้วกด <em>สกัดเงา (Shadow Extraction)</em> ระเบิดเลือดบอสเป็นก้อนใหญ่</li>
+          </ul>
+
+          <div class="alert-box">
+            <strong style="color: #fda4af;">⚠️ Map Mods ที่ควรหลีกเลี่ยง:</strong>
+            <p style="font-size: 0.88rem; margin-top: 4px; color: #fecdd3;">
+              • Reduced Cooldown Recovery Rate (วนม่านเงาล่องหนช้าลง)<br />
+              • Monsters cannot be Blinded / Less Evasion (ลดความถึกของระบำวิญญาณ)<br />
+              • Cannot Leech / Less Recovery Rate (ฟื้นมานาและ ES ยากขึ้น)
+            </p>
+          </div>
+        </div>
+
+        <div class="sys-card purple">
+          <h3 style="color: #d8b4fe; margin-bottom: 12px;">🛡️ เช็คลิสต์ความถึก Endgame (Defensive Layers)</h3>
+          <ul class="gear-mods" style="font-size: 0.94rem;">
+            <li><strong>Elemental Resistances:</strong> ต้องตัน 75% ทุกธาตุ และดัน <strong>Chaos Resistance</strong> อย่างน้อย 40–75%</li>
+            <li><strong>Evasion + Energy Shield:</strong> เป้าหมาย Evasion 65%+ และ Energy Shield 2,500+ เพื่อทำงานร่วมกับ <em>ระบำวิญญาณ (Ghost Dance)</em></li>
+            <li><strong>เกราะรัตติกาล (Nightguard):</strong> จากคีย์สโตน <em>โอบรับรัตติกาล (Embrace the Night)</em> ช่วยซับดาเมจก่อนเข้าเลือด</li>
+            <li><strong>Crit Scaling (แพทช์ 1.0):</strong> แพทช์ 1.0 ลดโหนด Crit Chance บน Tree ลง ต้องหา <strong>Base Crit สูงๆ จากมีด (Kris Knife)</strong> แล้วอัพ Crit Multiplier บน Tree แทน</li>
+          </ul>
+
+          <div class="alert-box tip">
+            <strong style="color: #6ee7b7;">💡 เคล็ดลับสายซงจินอู (Pro Tip):</strong>
+            <p style="font-size: 0.88rem; margin-top: 4px; color: #d1fae5;">
+              เลือกโฟกัสสายเดียวให้สุด (Hit/Impale ระเบิดแรง หรือ Pure Poison ละลายบอส) แล้วใช้ <strong>Time-Lost Jewels</strong> ในช่วง Endgame เพื่อดันดาเมจทะลุเพดาน
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>POE2 1.0 SHADOW MONARCH GUIDE</strong> — สร้างขึ้นสำหรับผู้เล่น Path of Exile 2 (v1.0) สาย Shadow ธีมซงจินอู (Solo Leveling)<br />
+      <span>"จงตื่น... (ARISE!)"</span>
+    </div>
+  </footer>
+
+  <script src="tree_data.js"></script>
+  <script>
+    // ==========================================
+    // 1. BUILD DATA (THAI SKILL NAMES + ENGLISH)
+    // ==========================================
+    const buildData = {
+      infiltrator: {
+        summary: `
+          <h3 style="color:#d8b4fe; margin-bottom:6px;">🌑 จอมแทรกซึม (The Infiltrator) — กองทัพร่างเงา ("จงตื่น!")</h3>
+          <p style="color:#cbd5e1; font-size:0.95rem;">
+            สายที่ตรงคอนเซปต์ <strong>จักรพรรดิเงา</strong> ที่สุด! ใช้ความสามารถเสก <strong>ร่างเงา (Shades)</strong> ออกมาช่วยรุมและก๊อปปี้ท่าลอบสังหารของเรา พร้อมคีย์สโตน <strong>โอบรับรัตติกาล (Embrace the Night)</strong> เปลี่ยนมาใช้เกราะ <strong>Nightguard</strong> ซับดาเมจ เล่นพริ้ว เคลียร์แมพไว ปลอดภัยสูง
+          </p>
+        `,
+        stats: [
+          { label: "Clear Speed", val: "9.5/10", pct: 95 },
+          { label: "Boss DPS", val: "8.5/10", pct: 85 },
+          { label: "Survivability", val: "9.0/10", pct: 90 },
+          { label: "League Start", val: "9.0/10", pct: 90 },
+          { label: "Sung Jin-Woo Vibe", val: "10/10", pct: 100 }
+        ],
+        skillsSet1: [
+          {
+            name: "คมมีดรัตติกาล",
+            en: "Blade of Night",
+            tag: "สกิลหลัก / ลอบสังหาร",
+            tagClass: "gem-dex",
+            desc: "ท่าฟันหลักหลังออกจากล่องหน ทำดาเมจลอบสังหาร (Ambush) มหาศาล และร่างเงาจะฟันก๊อปปี้ตามเราพร้อมกัน",
+            supports: ["ลอบสังหาร (Ambush)", "จังหวะสังหาร (Martial Tempo)", "โหดเหี้ยม (Brutality)", "รวมพลังโจมตี (Concentrated Effect)", "ประชิดสังหาร (Close Combat)"]
+          },
+          {
+            name: "ม่านเงาล่องหน",
+            en: "Shroud",
+            tag: "ล่องหน / เรียกเงา",
+            tagClass: "gem-int",
+            desc: "กดล่องหน + เสกร่างเงา (Shade) คูลดาวน์รีเซ็ตทันทีเมื่อฆ่ามอนสเตอร์ ทำให้กดล่องหนฟันวนได้ต่อเนื่อง",
+            supports: ["ลดคูลดาวน์ (Ingenuity)", "ยืดระยะเวลา (Persistence)", "ชาร์จสำรอง (Second Wind)"]
+          },
+          {
+            name: "ระบำมีดหมุน / เงาจู่โจม",
+            en: "Whirling Blades / Shadow Assault",
+            tag: "เคลื่อนที่เร็ว",
+            tagClass: "gem-dex",
+            desc: "พุ่งทะลุฝูงมอนสเตอร์ด้วยความเร็วแสง ใช้หลบสกิลบอสและจัดตำแหน่งอ้อมหลังก่อนกดม่านเงาล่องหน",
+            supports: ["โจมตีไว (Faster Attacks)", "ทำให้ตาบอด (Blind)", "คลั่งศึก (Rage)"]
+          }
+        ],
+        skillsSet2: [
+          {
+            name: "สกัดเงา / สุริยุปราคา",
+            en: "Shadow Extraction / Eclipse",
+            tag: "ท่าปิดฉากบอส",
+            tagClass: "gem-int",
+            desc: "สกิลปิดฉากบอส ดึงดาเมจ Impale และพลังความมืด (Darkness) ที่สะสมไว้มาระเบิดทีเดียว",
+            supports: ["ประหารชีวิต (Execute)", "คริติคอลแรง (Critical Damage)", "ขยายวงระเบิด (Magnified Effect)", "ไร้ปรานี (Ruthless)"]
+          },
+          {
+            name: "มีดภูต / กับดักสะเก็ด",
+            en: "Ethereal Knives / Shrapnel Trap",
+            tag: "แปะ Impale",
+            tagClass: "gem-dex",
+            desc: "ใช้บนชุดอาวุธ 2 เพื่อปามีดแปะ Impale และ Blind ใส่บอสอย่างรวดเร็วก่อนสลับมาระเบิด",
+            supports: ["เสียบทะลุ (Impale)", "ยิงกระจาย (Scattershot)", "แม่นยำสูง (Pinpoint)"]
+          },
+          {
+            name: "ระบำวิญญาณ + ผ้าคลุมความมืด",
+            en: "Ghost Dance + Cloak of Darkness",
+            tag: "สปิริต / ป้องกัน",
+            tagClass: "gem-spirit",
+            desc: "คอมโบป้องกันหลัก (ถ้ายังไม่กดคีย์สโตนโอบรับรัตติกาล ให้เปิดคู่กันเพื่อเด้ง ES รัวๆ เวลาโดนตี)",
+            supports: ["ฟื้นฟูเลือด (Vitality)", "ฟื้นฟูมานา (Clarity)", "ดูดพลังชีวิต (Cannibalism)"]
+          }
+        ],
+        ascendancy: [
+          "Trial 1 (2 แต้ม): Perfect Crime — ดึงดาเมจ 20% ไปลงที่ร่างเงา (Shade) ที่ใกล้ที่สุดก่อนเข้าตัวเรา",
+          "Trial 2 (4 แต้ม): Stolen Sight — เสริมพลัง Blind ลดโอกาสติดคริของศัตรูและเพิ่มความได้เปรียบตอนลอบสังหาร",
+          "Trial 3 (6 แต้ม): Expert Planning — เพิ่ม +1 Cooldown Use ให้สกิลที่มีคูลดาวน์ (กด Shroud / สกิลเงาได้ต่อเนื่อง)",
+          "Trial 4 (8 แต้ม): Target: Maligaro's Workshop — ปลดล็อก Black Venom เพิ่มดาเมจพิษ/เคออสช่วง Endgame"
+        ]
+      },
+      assassin: {
+        summary: `
+          <h3 style="color:#38bdf8; margin-bottom:6px;">🗡️ มือสังหาร (The Assassin) — นักฆ่ามีดคู่ Killstreak & ระเบิดพิษ</h3>
+          <p style="color:#cbd5e1; font-size:0.95rem;">
+            สาย <strong>ซงจินอูช่วงต้น-กลางเรื่อง</strong> เน้นความเร็วมือระดับปีศาจ ควงมีดคู่ (สไตล์เขี้ยวพิษคาซากะ) เก็บสแต็ก <strong>Killstreak</strong> ยิ่งฆ่ายิ่งไว ปิดบอสด้วย <strong>เขี้ยวอสรพิษ (Viper Strike) + คมมีดรัตติกาล (Blade of Night)</strong> ระเบิดพิษหายในพริบตา
+          </p>
+        `,
+        stats: [
+          { label: "Clear Speed", val: "9.5/10", pct: 95 },
+          { label: "Boss DPS", val: "9.5/10", pct: 95 },
+          { label: "Survivability", val: "8.0/10", pct: 80 },
+          { label: "League Start", val: "9.5/10", pct: 95 },
+          { label: "Sung Jin-Woo Vibe", val: "9.5/10", pct: 95 }
+        ],
+        skillsSet1: [
+          {
+            name: "คมมีดรัตติกาล",
+            en: "Blade of Night",
+            tag: "สกิลหลัก / เคลียร์แมพ",
+            tagClass: "gem-dex",
+            desc: "ฟันออกจาก Stealth ด้วยตัวคูณ Ambush + Killstreak เคลียร์มอนทั้งหน้าจอใน 1–2 ที",
+            supports: ["ลอบสังหาร (Ambush)", "จังหวะสังหาร (Martial Tempo)", "พิษร้ายแรง (Deadly Poison)", "ระเบิดพิษระบาด (Bursting Plague)"]
+          },
+          {
+            name: "ม่านเงาล่องหน / นักล่าโลหิต",
+            en: "Shroud / Bloodstalker",
+            tag: "วนล่องหน",
+            tagClass: "gem-int",
+            desc: "กดรีเซ็ต Stealth ทุกครั้งที่ฆ่ามอน เพื่อเลี้ยงบัฟ Ambush ตลอดทั้งแมพ",
+            supports: ["ลดคูลดาวน์ (Ingenuity)", "ชาร์จสำรอง (Second Wind)", "ยืดระยะเวลา (Persistence)"]
+          },
+          {
+            name: "ระบำมีดหมุน",
+            en: "Whirling Blades",
+            tag: "พุ่งความเร็วสูง",
+            tagClass: "gem-dex",
+            desc: "สกิลพุ่งตัวหลัก ผสานกับความเร็วโจมตีจาก Killstreak ทำให้พุ่งข้ามแมพเร็วมาก",
+            supports: ["โจมตีไว (Faster Attacks)", "คลั่งศึก (Rage)", "ทำให้ตาบอด (Blind)"]
+          }
+        ],
+        skillsSet2: [
+          {
+            name: "เขี้ยวอสรพิษ",
+            en: "Viper Strike",
+            tag: "แทงพิษใส่บอส",
+            tagClass: "gem-dex",
+            desc: "แทงมีดคู่ความเร็วสูงใส่บอส สะสมสแต็กพิษ (Poison / Chaos DoT) แบบทวีคูณ",
+            supports: ["พิษซ้อนทับ (Comorbidity)", "พิษร้ายแรง (Deadly Poison)", "พิษออกฤทธิ์ไว (Swift Affliction)", "จังหวะสังหาร (Martial Tempo)"]
+          },
+          {
+            name: "ผู้แบกรับพิษ / ผู้ประกาศโรคระบาด",
+            en: "Plague Bearer / Herald of Plague",
+            tag: "ระเบิดพิษลูกโซ่",
+            tagClass: "gem-spirit",
+            desc: "สะสมพิษแล้วกดระเบิดรอบตัว ช่วยให้มอนระเบิดเป็นลูกโซ่เวลาฟาร์มแมพ",
+            supports: ["ขยายวงระเบิด (Magnified Effect)", "เชี่ยวชาญเคออส (Chaos Mastery)"]
+          },
+          {
+            name: "ระบำวิญญาณ",
+            en: "Ghost Dance",
+            tag: "สปิริต / ป้องกัน",
+            tagClass: "gem-spirit",
+            desc: "เปลี่ยนค่า Evasion สูงๆ ให้กลายเป็นการฟื้นฟู Energy Shield ทุกครั้งที่โดนโจมตี",
+            supports: ["ฟื้นตัวไว (Fast Forward)", "ดูดพลังชีวิต (Cannibalism)"]
+          }
+        ],
+        ascendancy: [
+          "Trial 1 (2 แต้ม): Soul Collector — เก็บสแต็ก Killstreak ทุกครั้งที่ฆ่ามอนสเตอร์ ยิ่งฆ่ายิ่งไว",
+          "Trial 2 (4 แต้ม): Into the Shadows — ปลดล็อกสกิล Into The Shadows เข้าสู่เงามืดสไตล์ซงจินอู",
+          "Trial 3 (6 แต้ม): Dark Fortune — ฟื้นฟู 3 Darkness ต่อวินาที เลี้ยงพลังความมืดได้ตลอดเวลา",
+          "Trial 4 (8 แต้ม): Lethal Venom — ทำให้พิษ (Poison) ทำดาเมจเร็วขึ้น 30% ปิดบอสไวสุดๆ"
+        ]
+      }
+    };
+
+    // ==========================================
+    // 2. REAL OFFICIAL GGG 1.0 NODE ROUTES & PLANNER
+    // ==========================================
+    const phaseRoutes = {
+      act1: [
+        { name: "Mindful Awareness", th: "ป้องกัน EV/ES ต้นเกม", type: "Notable", desc: "24% increased Evasion Rating, 24% increased maximum Energy Shield" },
+        { name: "Blur", th: "วิ่งไว + หลบหลีก", type: "Notable", desc: "4% increased Movement Speed, 20% increased Evasion Rating" },
+        { name: "Crashing Wave", th: "ดาเมจคริติคอล", type: "Notable", desc: "35% increased Damage if you've dealt a Critical Hit in the past 8 seconds" }
+      ],
+      act3: [
+        { name: "Agile Succession", th: "ตีไว + หลบหลีก", type: "Notable", desc: "6% increased Attack Speed, 30% increased Evasion Rating if you have Hit an Enemy Recently" },
+        { name: "Distracted Target", th: "ดาเมจ Ambush & Blind", type: "Notable", desc: "20% increased Damage with Hits against Blinded Enemies, 20% increased Damage with Ambushing Skills" },
+        { name: "Commandments of Silence", th: "พลังความมืด (Darkness)", type: "Notable", desc: "เพิ่ม Blind Effect และ Chaos Damage สูงสุด 30% ตามค่า Darkness ที่ใช้" }
+      ],
+      act5: [
+        { name: "Crippling Toxins", th: "พิษแรงขึ้น + Maim", type: "Notable", desc: "25% chance to Maim Poisoned Enemies, 25% increased Magnitude of Poison you inflict" },
+        { name: "Teachings of the Brotherhood", th: "เด้ง ES & มานาตอน Stealth", type: "Notable", desc: "-1s Energy Shield Recharge Delay when you enter Stealth, 40% Mana Regen while in Stealth" },
+        { name: "Embrace the Night", th: "คีย์สโตนเกราะ Nightguard", type: "Keystone", desc: "แลก Spirit เป็นเกราะ Nightguard (100 + 10/เลเวล) ซับดาเมจก่อนเข้าเลือด/ES" }
+      ],
+      maps: [
+        { name: "Preemptive Strike", th: "คริเปิดฉากแรงสุดๆ", type: "Notable", desc: "Opening Blows have 45% increased Critical Damage Bonus" },
+        { name: "Cruel Fate", th: "คริดาเมจ Endgame", type: "Notable", desc: "30% increased Critical Damage Bonus, 20% increased Magnitude of Non-Damaging Ailments with Crits" },
+        { name: "Subterfuge Mask", th: "เปลี่ยน ES หมวกเป็น Evasion", type: "Notable", desc: "+1 to Evasion Rating per 1 Item Energy Shield on Equipped Helmet" },
+        { name: "Spiral into Insanity", th: "เคออส + ถึกครบชุด", type: "Notable", desc: "29% increased Chaos Damage, 20% increased Armour, Evasion and Energy Shield" }
+      ]
+    };
+
+    const phasePointsText = {
+      act1: "Shadow (DEX/INT) • Act 1–2 (21 แต้มจริง)",
+      act3: "Shadow (DEX/INT) • Act 3–4 (46 แต้มจริง)",
+      act5: "Shadow (DEX/INT) • Act 5–6 (56 แต้มจริง)",
+      maps: "Shadow (DEX/INT) • Endgame (89 แต้มจริง)"
+    };
+
+    function copyNodeName(name, btn) {
+      navigator.clipboard.writeText(name).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "✓ คัดลอกแล้ว!";
+        btn.style.borderColor = "#10b981";
+        btn.style.color = "#6ee7b7";
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.style.borderColor = "";
+          btn.style.color = "";
+        }, 1400);
+      });
+    }
+
+    function renderNodeRoute(phase) {
+      const list = phaseRoutes[phase];
+      const container = document.getElementById("node-route-list");
+      container.innerHTML = list.map((item, idx) => {
+        const badgeColor = item.type === "Keystone"
+          ? "background:rgba(168,85,247,0.22); color:#d8b4fe; border:1px solid rgba(168,85,247,0.5);"
+          : item.type === "Notable"
+          ? "background:rgba(245,158,11,0.16); color:#fcd34d; border:1px solid rgba(245,158,11,0.45);"
+          : "background:rgba(56,189,248,0.16); color:#38bdf8; border:1px solid rgba(56,189,248,0.45);";
+
+        return `
+          <div class="skill-item" style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                <span style="font-family:'Orbitron',sans-serif; color:var(--neon-cyan); font-size:0.82rem;">#${idx + 1}</span>
+                <strong style="color:#fff; font-size:1.02rem;">${item.name}</strong>
+                <span style="color:var(--text-dim); font-size:0.86rem;">(${item.th})</span>
+                <span style="font-size:0.7rem; padding:2px 7px; border-radius:4px; font-weight:600; ${badgeColor}">${item.type}</span>
+              </div>
+              <p style="font-size:0.87rem; color:#cbd5e1;">${item.desc}</p>
+            </div>
+            <button class="tree-ctrl-btn" style="white-space:nowrap; padding:6px 12px;" onclick="copyNodeName('${item.name}', this)">📋 คัดลอก</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==========================================
+    // 3. LEVELING & GEAR DATA
+    // ==========================================
+    const levelPhases = {
+      act1: {
+        title: "Act 1–2 (Lv 1–25): ฮันเตอร์แรงค์ E",
+        steps: [
+          "ใช้มีดคู่ (Dual Daggers) ที่มี Physical DPS สูงสุด ใส่ <strong>เขี้ยวอสรพิษ (Viper Strike)</strong> เก็บเวลช่วงแรก",
+          "พอปลดล็อก <strong>ม่านเงาล่องหน (Shroud)</strong> และ <strong>ระบำมีดหมุน (Whirling Blades)</strong> ให้เริ่มฝึกกดล่องหนแล้วพุ่งฟัน",
+          "บน Tree ให้วิ่งซ้ายเก็บ <em>จ้าวแห่งมีดคู่ (Master of Blades)</em> และวิ่งขวาเก็บ <em>ม่านหมอกหลบหลีก (Phantom Evasion)</em>"
+        ]
+      },
+      act3: {
+        title: "Act 3–4 (Lv 25–45): เควสเปลี่ยนอาชีพ",
+        steps: [
+          "ผ่าน Trial แรกเพื่อเลือก <strong>จอมแทรกซึม (Infiltrator)</strong> หรือ <strong>มือสังหาร (Assassin)</strong>",
+          "เปลี่ยนคอมโบหลักเป็น <strong>ม่านเงาล่องหน ➜ คมมีดรัตติกาล (Blade of Night)</strong> ดาเมจจะพุ่งกระฉูด",
+          "บน Tree อัพตรงกลางขึ้น <em>ลอบสังหารไร้เสียง</em> แล้วแตกซ้ายไปเอา <em>กองทัพจักรพรรดิเงา (Monarch's Shades)</em>"
+        ]
+      },
+      act5: {
+        title: "Act 5–6 (Lv 45–65): จักรพรรดิเงาตื่นขึ้น",
+        steps: [
+          "เซ็ตชุดอาวุธ 2 (มีดภูต / เขี้ยวอสรพิษ) ไว้แปะ Impale/พิษใส่บอส แล้วกด <strong>สกัดเงา (Shadow Extraction)</strong> ปิดฉาก",
+          "บน Tree วิ่งขวาไปกดคีย์สโตน <em>โอบรับรัตติกาล (Embrace the Night)</em> และวิ่งซ้ายบนเก็บ <em>เสียงกระซิบต้องสาป</em>",
+          "ดัน Elemental Resistances ให้ใกล้ 75% ก่อนเข้า Endgame Maps"
+        ]
+      },
+      maps: {
+        title: "Endgame (Lv 65–100): จักรพรรดิแห่งเงา",
+        steps: [
+          "อัปเกรดมีดคู่เป็น <strong>Kris Knife</strong> ที่มี Base Crit สูง และยัด <strong>Greater Iron Runes</strong>",
+          "บน Tree เก็บโหนดบนสุด <em>คมมีดปลิดวิญญาณ (Heartseeker)</em>, <em>ระบำวิญญาณขั้นสุด</em> และใส่ <strong>Time-Lost Jewel</strong>",
+          "พร้อมลุย Breach / Ritual / Delirium และ Pinnacle Bosses เต็มรูปแบบ"
+        ]
+      }
+    };
+
+    const gearData = {
+      starter: [
+        { slot: "Main & Off-Hand", base: "มีดคู่ Rare (Skinning Knife)", mods: ["+ Local Physical Damage %", "Adds Flat Physical Damage", "Attack Speed 12%+"], rune: "Iron Rune (Phys %)" },
+        { slot: "Body Armour", base: "เกราะ EV / ES Hybrid (Marabout Garb)", mods: ["Maximum Life 60+", "Evasion & Energy Shield", "Elemental Resistances"], rune: "Elemental Res Rune" },
+        { slot: "Helmet", base: "หน้ากากฮู้ด (Hooded Mask)", mods: ["Maximum Life", "Accuracy Rating", "Fire / Cold / Lightning Res"], rune: "Life / Res Rune" },
+        { slot: "Gloves & Boots", base: "Buckled Wraps / รองเท้า EV-ES", mods: ["Movement Speed 20–25% (รองเท้า)", "Attack Speed / Flat Phys (ถุงมือ)", "Resistances + Life"], rune: "Movement / Res Rune" },
+        { slot: "Jewelry & Belt", base: "สร้อย Dex/Int & แหวนกันธาตุ", mods: ["Flat Physical Damage to Attacks", "Dexterity / Intelligence ให้พอใส่เจม", "All Elemental Resistances"], rune: "—" },
+        { slot: "Flasks & Charms", base: "ขวดเลือด/มานา + ชาร์มกันสถานะ", mods: ["Instant Recovery Life Flask", "Charm กัน Freeze / Bleed", "Movement Speed Charm"], rune: "—" }
+      ],
+      mid: [
+        { slot: "Main & Off-Hand", base: "Kris Knife เบสคริสูง (คู่)", mods: ["Local Phys % 110%+ & Flat Phys", "Local Critical Strike Chance +2–3%", "Attack Speed 18%+"], rune: "Greater Iron Runes" },
+        { slot: "Body Armour", base: "เกราะ EV/ES ระดับสูง", mods: ["EV 800+ / ES 350+", "Maximum Life 90+", "Chaos Resistance 20%+"], rune: "Greater Iron / Soul Core" },
+        { slot: "Helmet", base: "Hooded Mask ระดับสูง", mods: ["Critical Strike Chance / Multi", "EV / ES สูงๆ", "Elemental + Chaos Res"], rune: "Accuracy / Res Core" },
+        { slot: "Gloves & Boots", base: "ถุงมือ EV/ES & รองเท้า 30% MS", mods: ["30% Movement Speed (รองเท้า)", "Attack Speed + Flat Phys/Chaos (ถุงมือ)", "High Life & Resistances"], rune: "Attack Speed / Res" },
+        { slot: "Jewelry & Belt", base: "สร้อย +สกิล & เข็มขัดกันธาตุ", mods: ["+1–2 Level of Melee / Dagger Skills", "Critical Damage Bonus", "Flat Phys + Life + Res"], rune: "—" },
+        { slot: "Jewels", base: "Emerald / Sapphire Jewels", mods: ["Dagger Attack Speed / Damage", "Critical Damage Bonus", "Cooldown Recovery / Shade Dmg"], rune: "—" }
+      ],
+      endgame: [
+        { slot: "Main & Off-Hand (BiS)", base: "Top-Tier Kris Knife (มีดคู่ BiS)", mods: ["Phys DPS 450–600+ ต่อข้าง", "Local Crit Chance สูงสุด (สำคัญมากใน 1.0)", "+ Level of All Melee/Shadow Skills & Attack Speed"], rune: "Greater Iron Runes / Crit Core" },
+        { slot: "Body Armour (BiS)", base: "Top EV/ES Hybrid Armour", mods: ["EV 1,500+ / ES 600+ (ดันระบำวิญญาณ)", "Maximum Life 120+ & Chaos Res 35%+", "Spirit (ถ้าไม่กดโอบรับรัตติกาล)"], rune: "Soul Core of Azcapa" },
+        { slot: "Helmet (BiS)", base: "Top EV/ES Hooded Mask", mods: ["High ES + Evasion", "Cooldown Recovery Rate / Crit", "Life + Chaos Res"], rune: "Defense / Crit Core" },
+        { slot: "Gloves & Boots (BiS)", base: "BiS Attack Gloves & 35% MS Boots", mods: ["35% Movement Speed + Onslaught", "T1 Attack Speed + T1 Flat Phys + Crit Multi", "Capped Res + High Life"], rune: "Attack Speed Soul Core" },
+        { slot: "Amulet & Rings (BiS)", base: "สร้อย +3 สกิล & Breach Rings", mods: ["+3 Level of Melee/Dagger Skills", "T1 Flat Phys + Crit Multi + Cooldown", "Attribute & Chaos Res Cap"], rune: "Anoint: Shade / Dagger Notable" },
+        { slot: "Endgame Jewels", base: "Time-Lost Jewels (1.0 Meta)", mods: ["อัปเกรดโหนดรอบๆ เพิ่ม Crit Multi / Dagger Dmg", "Shade Damage / Cooldown Recovery", "Maximum Energy Shield %"], rune: "—" }
+      ]
+    };
+
+    let currentAsc = "infiltrator";
+
+    function renderAscendancy() {
+      const data = buildData[currentAsc];
+      document.getElementById("asc-summary").innerHTML = data.summary;
+
+      document.getElementById("stats-grid").innerHTML = data.stats.map(s => `
+        <div class="stat-box">
+          <div class="stat-label"><span>${s.label}</span><span class="stat-val">${s.val}</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${s.pct}%"></div></div>
+        </div>
+      `).join("");
+
+      const renderSkills = (list) => list.map(sk => `
+        <div class="skill-item">
+          <div class="skill-head">
+            <div class="skill-name">${sk.name}<span class="skill-en">(${sk.en})</span></div>
+            <span class="gem-tag ${sk.tagClass}">${sk.tag}</span>
+          </div>
+          <p style="font-size:0.88rem; color:#cbd5e1;">${sk.desc}</p>
+          <div class="support-list">
+            ${sk.supports.map(sup => `<span class="support-pill">${sup}</span>`).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("skills-set1").innerHTML = renderSkills(data.skillsSet1);
+      document.getElementById("skills-set2").innerHTML = renderSkills(data.skillsSet2);
+
+      document.getElementById("asc-checklist").innerHTML = data.ascendancy.map((item, idx) => `
+        <li onclick="toggleCheck(this, event)">
+          <input type="checkbox" id="asc-${idx}" onclick="event.stopPropagation(); toggleCheck(this.parentElement, event)" />
+          <span>${item}</span>
+        </li>
+      `).join("");
+    }
+
+    function setAscendancy(type, btn) {
+      currentAsc = type;
+      document.querySelectorAll(".asc-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderAscendancy();
+      drawAscendancyTree();
+    }
+
+    // ==========================================
+    // REAL 4,916-NODE OFFICIAL GGG TREE RENDERER (WITH OFFICIAL ASSETS!)
+    // ==========================================
+    const realCanvas = document.getElementById("realPoeCanvas");
+    const rCtx = realCanvas.getContext("2d");
+    const rTooltip = document.getElementById("realTreeTooltip");
+    const rCam = { x: -3400, y: 2100, scale: 0.085 };
+    let rDragging = false, rDragStart = { x: 0, y: 0 };
+    let rActiveSet = new Set();
+    let rSearchQuery = "";
+    let rHoveredId = null;
+
+    // Load Official GGG WebP Sprite Sheets
+    const gggAssets = {
+      skillsOn: new Image(),
+      skillsOff: new Image(),
+      frames: new Image(),
+      bgShadow: new Image(),
+      loaded: { skillsOn: false, skillsOff: false, frames: false, bgShadow: false }
+    };
+    gggAssets.skillsOn.onload = () => { gggAssets.loaded.skillsOn = true; drawRealTree(); drawAscendancyTree(); };
+    gggAssets.skillsOff.onload = () => { gggAssets.loaded.skillsOff = true; drawRealTree(); };
+    gggAssets.frames.onload = () => { gggAssets.loaded.frames = true; drawRealTree(); drawAscendancyTree(); };
+    gggAssets.bgShadow.onload = () => { gggAssets.loaded.bgShadow = true; drawRealTree(); };
+    gggAssets.skillsOn.src = "assets/skills.webp";
+    gggAssets.skillsOff.src = "assets/skills-disabled.webp";
+    gggAssets.frames.src = "assets/frame.webp";
+    gggAssets.bgShadow.src = "assets/background-shadow.webp";
+
+    function cleanStat(s) {
+      return s.replace(/\[([^|\]]+)\|([^\]]+)\]/g, "$2").replace(/\[([^\]]+)\]/g, "$1");
+    }
+
+    function isAttributeNode(n) {
+      if (!n || n[2] !== "small") return false;
+      const name = (n[3] || "").toLowerCase();
+      if (name === "attribute" || name.includes("attribute")) return true;
+      return n[4].some(st => st.toLowerCase().includes("any attribute") || st.toLowerCase().includes("choose an attribute"));
+    }
+
+    function getRecommendedAttr(nid) {
+      // Deterministic 65% DEX / 35% INT split for Shadow Dual Daggers + Stealth/ES
+      const num = parseInt(nid, 10) || 0;
+      return (num % 3 === 0) ? "INT" : "DEX";
+    }
+
+    function resizeRealCanvas() {
+      if (!realCanvas) return;
+      const rect = realCanvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      realCanvas.width = rect.width * dpr;
+      realCanvas.height = rect.height * dpr;
+      rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawRealTree();
+    }
+
+    function rWorldToScreen(wx, wy) {
+      const rect = realCanvas.parentElement.getBoundingClientRect();
+      return {
+        x: rect.width / 2 + (wx + rCam.x) * rCam.scale,
+        y: rect.height / 2 + (wy + rCam.y) * rCam.scale
+      };
+    }
+
+    function rScreenToWorld(sx, sy) {
+      const rect = realCanvas.parentElement.getBoundingClientRect();
+      return {
+        x: (sx - rect.width / 2) / rCam.scale - rCam.x,
+        y: (sy - rect.height / 2) / rCam.scale - rCam.y
+      };
+    }
+
+    function focusShadowBuild() {
+      if (!window.POE2_TREE) return;
+      const nodes = window.POE2_TREE.nodes;
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      rActiveSet.forEach(id => {
+        const n = nodes[id];
+        if (!n) return;
+        if (n[0] < minX) minX = n[0];
+        if (n[0] > maxX) maxX = n[0];
+        if (n[1] < minY) minY = n[1];
+        if (n[1] > maxY) maxY = n[1];
+      });
+      if (!isFinite(minX)) return;
+      const rect = realCanvas.parentElement.getBoundingClientRect();
+      const pad = 1200;
+      const spanX = Math.max(2500, (maxX - minX) + pad * 2);
+      const spanY = Math.max(2500, (maxY - minY) + pad * 2);
+      rCam.scale = Math.min(rect.width / spanX, rect.height / spanY);
+      rCam.x = -(minX + maxX) / 2;
+      rCam.y = -(minY + maxY) / 2;
+      drawRealTree();
+    }
+
+    function fitFullTree() {
+      const rect = realCanvas.parentElement.getBoundingClientRect();
+      rCam.x = 0;
+      rCam.y = 0;
+      rCam.scale = Math.min(rect.width / 28000, rect.height / 24000);
+      drawRealTree();
+    }
+
+    function zoomRealTree(factor) {
+      rCam.scale = Math.min(0.45, Math.max(0.02, rCam.scale * factor));
+      drawRealTree();
+    }
+
+    function onTreeSearch(val) {
+      rSearchQuery = val.trim().toLowerCase();
+      drawRealTree();
+    }
+
+    function drawRealTree() {
+      if (!window.POE2_TREE || !realCanvas) return;
+      const rect = realCanvas.parentElement.getBoundingClientRect();
+      const w = rect.width, h = rect.height;
+      rCtx.clearRect(0, 0, w, h);
+
+      const { nodes, edges } = window.POE2_TREE;
+
+      // Helper to draw straight or curved orbit arc edge
+      function strokeEdge(edge, nodesMap, ctxObj, toScreenFn, scaleVal) {
+        const a = nodesMap[edge[0]], b = nodesMap[edge[1]];
+        if (!a || !b) return;
+        const p1 = toScreenFn(a[0], a[1]);
+        const p2 = toScreenFn(b[0], b[1]);
+        if (edge.length >= 5) {
+          const pc = toScreenFn(edge[2], edge[3]);
+          const rad = edge[4] * scaleVal;
+          let a1 = Math.atan2(p1.y - pc.y, p1.x - pc.x);
+          let a2 = Math.atan2(p2.y - pc.y, p2.x - pc.x);
+          let diff = a2 - a1;
+          while (diff <= -Math.PI) diff += Math.PI * 2;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          ctxObj.moveTo(p1.x, p1.y);
+          ctxObj.arc(pc.x, pc.y, rad, a1, a2, diff < 0);
+        } else {
+          ctxObj.moveTo(p1.x, p1.y);
+          ctxObj.lineTo(p2.x, p2.y);
+        }
+      }
+
+      // 1. Draw unallocated edges (curved arcs + straight)
+      rCtx.beginPath();
+      rCtx.strokeStyle = "rgba(71, 85, 105, 0.32)";
+      rCtx.lineWidth = Math.max(0.9, 14 * rCam.scale);
+      for (let i = 0; i < edges.length; i++) {
+        const e = edges[i];
+        if (rActiveSet.has(e[0]) && rActiveSet.has(e[1])) continue;
+        const a = nodes[e[0]], b = nodes[e[1]];
+        if (!a || !b) continue;
+        const p1 = rWorldToScreen(a[0], a[1]);
+        const p2 = rWorldToScreen(b[0], b[1]);
+        if ((p1.x < -80 && p2.x < -80) || (p1.x > w + 80 && p2.x > w + 80) || (p1.y < -80 && p2.y < -80) || (p1.y > h + 80 && p2.y > h + 80)) continue;
+        strokeEdge(e, nodes, rCtx, rWorldToScreen, rCam.scale);
+      }
+      rCtx.stroke();
+
+      // 2. Draw allocated gold glowing edges
+      rCtx.save();
+      rCtx.beginPath();
+      rCtx.strokeStyle = "#f5c563";
+      rCtx.lineWidth = Math.max(2, 34 * rCam.scale);
+      rCtx.shadowColor = "rgba(245, 158, 11, 0.8)";
+      rCtx.shadowBlur = 8;
+      for (let i = 0; i < edges.length; i++) {
+        const e = edges[i];
+        if (!(rActiveSet.has(e[0]) && rActiveSet.has(e[1]))) continue;
+        strokeEdge(e, nodes, rCtx, rWorldToScreen, rCam.scale);
+      }
+      rCtx.stroke();
+      rCtx.restore();
+
+      // 3. Draw nodes with REAL OFFICIAL GGG ICONS & FRAMES
+      const q = rSearchQuery;
+      const frames = window.POE2_TREE.frames || {};
+      const useSprites = rCam.scale > 0.032 && gggAssets.loaded.frames && gggAssets.loaded.skillsOn;
+
+      // Subtle Shadow background art at origin
+      if (gggAssets.loaded.bgShadow && nodes["44683"]) {
+        const sp = rWorldToScreen(nodes["44683"][0], nodes["44683"][1]);
+        const bgSize = 950 * rCam.scale;
+        rCtx.save();
+        rCtx.globalAlpha = 0.28;
+        rCtx.drawImage(gggAssets.bgShadow, sp.x - bgSize / 2, sp.y - bgSize / 2, bgSize, bgSize);
+        rCtx.restore();
+      }
+
+      for (const nid in nodes) {
+        const n = nodes[nid];
+        const p = rWorldToScreen(n[0], n[1]);
+        if (p.x < -50 || p.x > w + 50 || p.y < -50 || p.y > h + 50) continue;
+
+        const type = n[2];
+        const active = rActiveSet.has(nid);
+        const baseR = type === "start" ? 115 : type === "keystone" ? 105 : type === "notable" ? 74 : type === "jewel" ? 64 : 40;
+        const r = Math.max(type === "small" ? 2.4 : 4.5, baseR * rCam.scale);
+
+        let matched = false;
+        if (q.length >= 2) {
+          if (n[3].toLowerCase().includes(q) || n[4].some(st => st.toLowerCase().includes(q))) {
+            matched = true;
+          }
+        }
+
+        if (matched) {
+          rCtx.beginPath();
+          rCtx.arc(p.x, p.y, r + 7, 0, Math.PI * 2);
+          rCtx.strokeStyle = "#f43f5e";
+          rCtx.lineWidth = 3;
+          rCtx.stroke();
+        }
+
+        if (useSprites && type !== "start") {
+          // Draw icon sprite clipped to circle
+          const icRect = active ? n[5] : (n[6] || n[5]);
+          const icImg = active ? gggAssets.skillsOn : (gggAssets.loaded.skillsOff ? gggAssets.skillsOff : gggAssets.skillsOn);
+          if (icRect) {
+            const iconR = r * 0.78;
+            rCtx.save();
+            rCtx.beginPath();
+            rCtx.arc(p.x, p.y, iconR, 0, Math.PI * 2);
+            rCtx.clip();
+            rCtx.drawImage(icImg, icRect[0], icRect[1], icRect[2], icRect[3], p.x - iconR, p.y - iconR, iconR * 2, iconR * 2);
+            rCtx.restore();
+          }
+          // Draw official GGG ornate frame over icon
+          const fKey = `${type}_${active ? "on" : "off"}`;
+          const fRect = frames[fKey];
+          if (fRect) {
+            const fScale = type === "keystone" ? 2.45 : type === "notable" ? 2.35 : 2.15;
+            const fw = r * fScale;
+            const fh = fw * (fRect[3] / fRect[2]);
+            rCtx.drawImage(gggAssets.frames, fRect[0], fRect[1], fRect[2], fRect[3], p.x - fw / 2, p.y - fh / 2, fw, fh);
+          }
+        } else {
+          // Fallback fast circles when zoomed far out or for Shadow Start
+          rCtx.beginPath();
+          rCtx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          if (type === "start") {
+            rCtx.fillStyle = "#1e1b4b";
+            rCtx.strokeStyle = "#38bdf8";
+          } else if (type === "keystone") {
+            rCtx.fillStyle = active ? "#581c87" : "#1e1b2e";
+            rCtx.strokeStyle = active ? "#c084fc" : "#64748b";
+          } else if (type === "notable") {
+            rCtx.fillStyle = active ? "#78350f" : "#171c2b";
+            rCtx.strokeStyle = active ? "#f5d38c" : "#475569";
+          } else if (type === "jewel") {
+            rCtx.fillStyle = active ? "#083344" : "#0f172a";
+            rCtx.strokeStyle = active ? "#22d3ee" : "#475569";
+          } else {
+            rCtx.fillStyle = active ? "#b45309" : "#111625";
+            rCtx.strokeStyle = active ? "#fde68a" : "#334155";
+          }
+          rCtx.fill();
+          rCtx.lineWidth = active ? 2 : 1;
+          rCtx.stroke();
+        }
+
+        // Draw DEX / INT badge on allocated Attribute travel nodes
+        if (active && isAttributeNode(n) && rCam.scale > 0.048) {
+          const rec = getRecommendedAttr(nid);
+          rCtx.font = `700 ${Math.min(11, Math.max(8, Math.round(95 * rCam.scale)))}px 'Orbitron', sans-serif`;
+          rCtx.fillStyle = rec === "DEX" ? "#34d399" : "#38bdf8";
+          rCtx.textAlign = "center";
+          rCtx.textBaseline = "middle";
+          rCtx.fillText(rec, p.x, p.y);
+          rCtx.textBaseline = "alphabetic";
+        }
+
+        // Draw labels for active Notables / Keystones when zoomed in enough
+        if ((active || matched || nid === rHoveredId) && type !== "small" && rCam.scale > 0.055) {
+          rCtx.font = `600 ${Math.min(13, Math.max(9, Math.round(110 * rCam.scale)))}px 'Noto Sans Thai', sans-serif`;
+          rCtx.fillStyle = matched ? "#fda4af" : active ? "#fff" : "#94a3b8";
+          rCtx.textAlign = "center";
+          rCtx.fillText(type === "start" ? "SHADOW START" : n[3], p.x, p.y + r * 1.15 + 12);
+        }
+      }
+    }
+
+    realCanvas.addEventListener("mousedown", e => {
+      rDragging = true;
+      rDragStart = { x: e.clientX, y: e.clientY };
+      realCanvas.style.cursor = "grabbing";
+    });
+    window.addEventListener("mouseup", () => {
+      rDragging = false;
+      if (realCanvas) realCanvas.style.cursor = "grab";
+    });
+    realCanvas.addEventListener("mousemove", e => {
+      const rect = realCanvas.getBoundingClientRect();
+      const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+      if (rDragging) {
+        rCam.x += (e.clientX - rDragStart.x) / rCam.scale;
+        rCam.y += (e.clientY - rDragStart.y) / rCam.scale;
+        rDragStart = { x: e.clientX, y: e.clientY };
+        drawRealTree();
+        return;
+      }
+      if (!window.POE2_TREE) return;
+      const wp = rScreenToWorld(sx, sy);
+      const nodes = window.POE2_TREE.nodes;
+      let hit = null, bestD = 120;
+      for (const nid in nodes) {
+        const n = nodes[nid];
+        const d = Math.hypot(n[0] - wp.x, n[1] - wp.y);
+        if (d < bestD) { bestD = d; hit = nid; }
+      }
+      if (hit !== rHoveredId) {
+        rHoveredId = hit;
+        drawRealTree();
+      }
+      if (hit) {
+        const n = nodes[hit];
+        const statsHtml = n[4].map(st => `<div style="color:#93c5fd; font-size:0.82rem; margin-top:3px;">• ${cleanStat(st)}</div>`).join("");
+        let attrRecHtml = "";
+        if (isAttributeNode(n)) {
+          const rec = getRecommendedAttr(hit);
+          const recColor = rec === "DEX" ? "#34d399" : "#38bdf8";
+          const recFull = rec === "DEX" ? "+5 Dexterity (DEX — ใส่มีดคู่ & เพิ่ม Evasion)" : "+5 Intelligence (INT — ใส่สกิลเงา & เพิ่ม ES)";
+          attrRecHtml = `<div style="margin-top:6px; padding:5px 8px; border-radius:6px; background:rgba(16,185,129,0.12); border:1px solid ${recColor}; color:${recColor}; font-size:0.82rem; font-weight:700;">✨ แนะนำให้อัพ: ${recFull}</div>`;
+        }
+        rTooltip.innerHTML = `
+          <div style="font-size:0.7rem; color:#f5d38c; text-transform:uppercase; font-family:'Orbitron',sans-serif;">${n[2]} (ID: ${hit})</div>
+          <div style="font-weight:700; color:#fff; font-size:0.98rem; margin:2px 0 4px;">${n[3] || "Small Passive"}</div>
+          ${statsHtml || '<div style="color:#94a3b8; font-size:0.8rem;">Shadow / Monk Origin</div>'}
+          ${attrRecHtml}
+        `;
+        rTooltip.style.display = "block";
+        rTooltip.style.left = Math.min(rect.width - 330, sx + 16) + "px";
+        rTooltip.style.top = Math.min(rect.height - 140, sy + 16) + "px";
+      } else {
+        rTooltip.style.display = "none";
+      }
+    });
+    realCanvas.addEventListener("wheel", e => {
+      e.preventDefault();
+      zoomRealTree(e.deltaY < 0 ? 1.15 : 0.87);
+    }, { passive: false });
+
+    function setLevelPhase(phase, btn) {
+      if (btn) {
+        document.querySelectorAll("#level-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      document.getElementById("tree-points-label").textContent = phasePointsText[phase];
+      if (window.POE2_TREE && window.POE2_TREE.phases[phase]) {
+        const arr = window.POE2_TREE.phases[phase];
+        rActiveSet = new Set(arr);
+        document.getElementById("real-tree-pts").textContent = `Shadow (DEX/INT) • ${arr.length - 1} แต้มจริง (Official GGG 1.0)`;
+        let dexCnt = 0, intCnt = 0;
+        arr.forEach(id => {
+          const n = window.POE2_TREE.nodes[id];
+          if (isAttributeNode(n)) {
+            if (getRecommendedAttr(id) === "DEX") dexCnt++;
+            else intCnt++;
+          }
+        });
+        const attrEl = document.getElementById("real-tree-attr-summary");
+        if (attrEl) {
+          attrEl.innerHTML = `โหนด Stat ที่อัพ: <strong style="color:#34d399;">DEX +${dexCnt * 5}</strong> (${dexCnt} จุด) • <strong style="color:#38bdf8;">INT +${intCnt * 5}</strong> (${intCnt} จุด)`;
+        }
+        focusShadowBuild();
+      }
+      renderNodeRoute(phase);
+
+      const p = levelPhases[phase];
+      document.getElementById("level-detail").innerHTML = `
+        <span class="node-badge">แนวทางเก็บเวล & อัพ TREE</span>
+        <h3 style="color:#fff; margin-bottom:8px; font-size:1.08rem;">${p.title}</h3>
+        <ul class="gear-mods" style="font-size:0.9rem;">
+          ${p.steps.map(s => `<li>${s}</li>`).join("")}
+        </ul>
+      `;
+    }
+
+    function setGearTier(tier, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      document.getElementById("gear-grid").innerHTML = gearData[tier].map(g => `
+        <div class="gear-card">
+          <div class="gear-slot">${g.slot}</div>
+          <div class="gear-base">${g.base}</div>
+          <ul class="gear-mods">
+            ${g.mods.map(m => `<li>${m}</li>`).join("")}
+          </ul>
+          ${g.rune !== "—" ? `<span class="rune-tag">Rune/Core: ${g.rune}</span>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function toggleCheck(li, e) {
+      const cb = li.querySelector("input[type='checkbox']");
+      if (e && e.target !== cb) cb.checked = !cb.checked;
+      li.classList.toggle("checked", cb.checked);
+    }
+
+    // ==========================================
+    // SEPARATE ASCENDANCY TREE RENDERER (Clear Gold 1-4 Trial Path)
+    // ==========================================
+    const ascCanvas = document.getElementById("ascTreeCanvas");
+    const aCtx = ascCanvas ? ascCanvas.getContext("2d") : null;
+    const aTooltip = document.getElementById("ascTreeTooltip");
+    let ascView = { scale: 0.1, cx: 0, cy: 0, w: 0, h: 0 };
+
+    // Recommended 4 Trial Targets (exact official GGG IDs)
+    const ascTargets = {
+      infiltrator: ["1226", "27091", "58418", "29322"],
+      assassin: ["29307", "11312", "63282", "22050"]
+    };
+
+    function computeAscAllocated(asc, targets) {
+      const nodes = asc.nodes, edges = asc.edges;
+      let startId = null;
+      const adj = {};
+      for (const id in nodes) {
+        adj[id] = [];
+        if (nodes[id][2] === "start") startId = id;
+      }
+      edges.forEach(([a, b]) => {
+        if (adj[a] && adj[b]) { adj[a].push(b); adj[b].push(a); }
+      });
+      const alloc = new Set(startId ? [startId] : []);
+      targets.forEach(t => {
+        if (!nodes[t] || alloc.has(t)) return;
+        const q = Array.from(alloc);
+        const parent = {};
+        q.forEach(x => { parent[x] = null; });
+        while (q.length) {
+          const cur = q.shift();
+          if (cur === t) {
+            let c = cur;
+            while (c !== null) { alloc.add(c); c = parent[c]; }
+            return;
+          }
+          for (const nb of adj[cur] || []) {
+            if (!(nb in parent)) { parent[nb] = cur; q.push(nb); }
+          }
+        }
+      });
+      return alloc;
+    }
+
+    function drawAscendancyTree() {
+      if (!ascCanvas || !window.POE2_TREE || !window.POE2_TREE.ascendancies) return;
+      const asc = window.POE2_TREE.ascendancies[currentAsc];
+      if (!asc) return;
+
+      const rect = ascCanvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      ascCanvas.width = rect.width * dpr;
+      ascCanvas.height = rect.height * dpr;
+      aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const w = rect.width, h = rect.height;
+      aCtx.clearRect(0, 0, w, h);
+
+      const nodes = asc.nodes, edges = asc.edges;
+      const targets = ascTargets[currentAsc] || [];
+      const allocSet = computeAscAllocated(asc, targets);
+
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const id in nodes) {
+        const n = nodes[id];
+        if (n[0] < minX) minX = n[0];
+        if (n[0] > maxX) maxX = n[0];
+        if (n[1] < minY) minY = n[1];
+        if (n[1] > maxY) maxY = n[1];
+      }
+      const pad = 520;
+      const spanX = Math.max(900, (maxX - minX) + pad * 2);
+      const spanY = Math.max(900, (maxY - minY) + pad * 2);
+      const scale = Math.min(w / spanX, h / spanY);
+      const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+      ascView = { scale, cx, cy, w, h };
+
+      const toS = (wx, wy) => ({ x: w / 2 + (wx - cx) * scale, y: h / 2 + (wy - cy) * scale });
+
+      // 1. Unallocated edges (dimmed)
+      aCtx.beginPath();
+      aCtx.strokeStyle = "rgba(71, 85, 105, 0.35)";
+      aCtx.lineWidth = 2;
+      edges.forEach(([aId, bId]) => {
+        if (allocSet.has(aId) && allocSet.has(bId)) return;
+        const a = nodes[aId], b = nodes[bId];
+        if (!a || !b) return;
+        const p1 = toS(a[0], a[1]), p2 = toS(b[0], b[1]);
+        aCtx.moveTo(p1.x, p1.y);
+        aCtx.lineTo(p2.x, p2.y);
+      });
+      aCtx.stroke();
+
+      // 2. Allocated recommended path (glowing gold)
+      aCtx.save();
+      aCtx.beginPath();
+      aCtx.strokeStyle = "#f5c563";
+      aCtx.lineWidth = 3.8;
+      aCtx.shadowColor = "rgba(245, 158, 11, 0.8)";
+      aCtx.shadowBlur = 10;
+      edges.forEach(([aId, bId]) => {
+        if (!(allocSet.has(aId) && allocSet.has(bId))) return;
+        const a = nodes[aId], b = nodes[bId];
+        const p1 = toS(a[0], a[1]), p2 = toS(b[0], b[1]);
+        aCtx.moveTo(p1.x, p1.y);
+        aCtx.lineTo(p2.x, p2.y);
+      });
+      aCtx.stroke();
+      aCtx.restore();
+
+      // 3. Draw nodes
+      const frames = window.POE2_TREE.frames || {};
+      for (const id in nodes) {
+        const n = nodes[id];
+        const p = toS(n[0], n[1]);
+        const type = n[2];
+        const active = allocSet.has(id);
+        const r = type === "start" ? 19 : type === "notable" ? 16 : 10;
+
+        aCtx.save();
+        if (!active) aCtx.globalAlpha = 0.35;
+
+        const icRect = active ? n[5] : (n[6] || n[5]);
+        const icImg = active ? gggAssets.skillsOn : (gggAssets.loaded.skillsOff ? gggAssets.skillsOff : gggAssets.skillsOn);
+        if (gggAssets.loaded.skillsOn && icRect) {
+          aCtx.save();
+          aCtx.beginPath();
+          aCtx.arc(p.x, p.y, r * 0.85, 0, Math.PI * 2);
+          aCtx.clip();
+          aCtx.drawImage(icImg, icRect[0], icRect[1], icRect[2], icRect[3], p.x - r * 0.85, p.y - r * 0.85, r * 1.7, r * 1.7);
+          aCtx.restore();
+        }
+        const fKey = type === "notable" ? (active ? "asc_notable_on" : "asc_notable_off") : (active ? "asc_small_on" : "asc_small_off");
+        if (gggAssets.loaded.frames && frames[fKey]) {
+          const fr = frames[fKey];
+          const fw = r * 2.4;
+          const fh = fw * (fr[3] / fr[2]);
+          aCtx.drawImage(gggAssets.frames, fr[0], fr[1], fr[2], fr[3], p.x - fw / 2, p.y - fh / 2, fw, fh);
+        } else {
+          aCtx.beginPath();
+          aCtx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          aCtx.fillStyle = active ? "#78350f" : "#1e1b2e";
+          aCtx.strokeStyle = active ? "#f5d38c" : "#475569";
+          aCtx.lineWidth = 2;
+          aCtx.fill(); aCtx.stroke();
+        }
+        aCtx.restore();
+
+        // Draw numbered Trial badge (1, 2, 3, 4) & clean label ONLY on active/start nodes
+        const tIdx = targets.indexOf(id);
+        if (tIdx !== -1) {
+          const bx = p.x + r * 0.9, by = p.y - r * 0.9;
+          aCtx.beginPath();
+          aCtx.arc(bx, by, 10, 0, Math.PI * 2);
+          aCtx.fillStyle = "#a855f7";
+          aCtx.strokeStyle = "#fff";
+          aCtx.lineWidth = 1.5;
+          aCtx.fill(); aCtx.stroke();
+          aCtx.font = "700 10px 'Orbitron', sans-serif";
+          aCtx.fillStyle = "#fff";
+          aCtx.textAlign = "center";
+          aCtx.textBaseline = "middle";
+          aCtx.fillText(String(tIdx + 1), bx, by);
+          aCtx.textBaseline = "alphabetic";
+        }
+
+        if (active && (type === "notable" || type === "start")) {
+          aCtx.font = "700 10.5px 'Noto Sans Thai', sans-serif";
+          aCtx.fillStyle = tIdx !== -1 ? "#fde68a" : "#38bdf8";
+          aCtx.textAlign = "center";
+          aCtx.fillText(n[3], p.x, p.y + r + 15);
+        }
+      }
+    }
+
+    if (ascCanvas) {
+      ascCanvas.addEventListener("mousemove", e => {
+        if (!window.POE2_TREE || !window.POE2_TREE.ascendancies) return;
+        const asc = window.POE2_TREE.ascendancies[currentAsc];
+        if (!asc) return;
+        const rect = ascCanvas.getBoundingClientRect();
+        const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+        const wx = (sx - ascView.w / 2) / ascView.scale + ascView.cx;
+        const wy = (sy - ascView.h / 2) / ascView.scale + ascView.cy;
+
+        let hit = null, bestD = 260;
+        for (const id in asc.nodes) {
+          const n = asc.nodes[id];
+          const d = Math.hypot(n[0] - wx, n[1] - wy);
+          if (d < bestD) { bestD = d; hit = id; }
+        }
+        if (hit) {
+          const n = asc.nodes[hit];
+          const statsHtml = n[4].map(st => `<div style="color:#d8b4fe; font-size:0.82rem; margin-top:3px;">• ${cleanStat(st)}</div>`).join("");
+          aTooltip.innerHTML = `
+            <div style="font-size:0.7rem; color:#f5d38c; text-transform:uppercase; font-family:'Orbitron',sans-serif;">ASCENDANCY (${currentAsc.toUpperCase()})</div>
+            <div style="font-weight:700; color:#fff; font-size:0.96rem; margin:2px 0 4px;">${n[3]}</div>
+            ${statsHtml || '<div style="color:#94a3b8; font-size:0.8rem;">Ascendancy Start</div>'}
+          `;
+          aTooltip.style.display = "block";
+          aTooltip.style.left = Math.min(rect.width - 295, sx + 14) + "px";
+          aTooltip.style.top = Math.min(rect.height - 130, sy + 14) + "px";
+        } else {
+          aTooltip.style.display = "none";
+        }
+      });
+      ascCanvas.addEventListener("mouseleave", () => { aTooltip.style.display = "none"; });
+    }
+
+    // Init
+    window.addEventListener("resize", () => { resizeRealCanvas(); drawAscendancyTree(); });
+    renderAscendancy();
+    resizeRealCanvas();
+    drawAscendancyTree();
+    setLevelPhase("act1");
+    setGearTier("starter");
+  </script>
+</body>
+</html>
